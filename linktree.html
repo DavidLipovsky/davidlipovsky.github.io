@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dávid Lipovský</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#3e433f;      /* pozadie okolo karty */
+    --card:#242925;      /* tmavá karta */
+    --cream:#e8e1d3;     /* text + tlačidlá */
+    --ink:#121412;       /* text na tlačidlách */
+    --hero: url("https://ugc.production.linktr.ee/8cadaa8c-89f5-4bfe-a2ef-80b99ceaf8cf_COVER-AVATAR.jpeg?io=true&size=avatar-hero-v1_0&crop=1,1,x0p,y0p,safe");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    background:var(--page);
+    color:var(--cream);
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:24px 0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%;max-width:580px;
+    background:var(--card);
+    border-radius:24px;
+    overflow:hidden;
+    padding-bottom:48px;
+    position:relative;
+  }
+  .hero{
+    position:relative;
+    aspect-ratio:1/1;
+    background:var(--hero) center/cover no-repeat;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom, rgba(36,41,37,0) 45%, rgba(36,41,37,.75) 78%, var(--card) 100%);
+  }
+  .share{
+    position:absolute;top:16px;right:16px;z-index:2;
+    width:40px;height:40px;border-radius:50%;
+    background:rgba(0,0,0,.35);backdrop-filter:blur(8px);
+    border:0;color:var(--cream);cursor:pointer;
+    display:grid;place-items:center;
+    transition:background .2s;
+  }
+  .share:hover{background:rgba(0,0,0,.55)}
+  .profile{
+    position:relative;z-index:1;
+    margin-top:-130px;
+    text-align:center;padding:0 24px;
+  }
+  h1{font-size:40px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+  .subtitle{font-size:16px;font-weight:500;margin-top:6px;opacity:.9}
+  .socials{display:flex;justify-content:center;gap:14px;margin-top:18px}
+  .socials a{
+    color:var(--cream);width:32px;height:32px;display:grid;place-items:center;
+    border-radius:8px;transition:transform .15s,opacity .15s;
+  }
+  .socials a:hover{transform:scale(1.12)}
+  .socials svg{width:24px;height:24px}
+  .links{display:flex;flex-direction:column;gap:16px;padding:32px 28px 0}
+  .link{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:64px;padding:8px 56px;
+    background:var(--cream);color:var(--ink);
+    border-radius:16px;text-decoration:none;
+    font-weight:500;font-size:16px;text-align:center;line-height:1.3;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .link:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .link img{
+    position:absolute;left:8px;top:50%;transform:translateY(-50%);
+    width:48px;height:48px;border-radius:10px;object-fit:cover;
+  }
+  .link small{display:block;font-size:12px;font-weight:400;opacity:.7;margin-top:2px}
+  .link .dots{
+    position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    font-size:18px;line-height:1;opacity:.6;letter-spacing:-1px;
+  }
+  footer{margin-top:48px;text-align:center;font-size:12px;opacity:.6}
+  footer a{color:inherit}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);
+    background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:999px;
+    font-size:14px;font-weight:500;transition:transform .25s;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (max-width:600px){
+    body{padding:0}
+    .card{border-radius:0}
+    h1{font-size:32px}
+    .links{padding:28px 16px 0}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <button class="share" aria-label="Zdieľať" onclick="share()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+  </button>
+
+  <div class="hero" role="img" aria-label="Dávid Lipovský"></div>
+
+  <section class="profile">
+    <h1>Dávid Lipovský</h1>
+    <p class="subtitle">Artist</p>
+
+    <nav class="socials">
+      <a href="https://www.instagram.com/_kingdomhunter_" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:hello@davidlipovsky.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.2 19.6 7H4.4Z"/></svg>
+      </a>
+      <a href="https://music.apple.com/sk/artist/d%C3%A1vid-lipovsk%C3%BD/1548097489" target="_blank" rel="noopener" aria-label="Apple Music">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><path d="M15.5 6.5v8.2a2 2 0 1 1-1.3-1.9V9.2l-4.4 1v5.6a2 2 0 1 1-1.3-1.9V8.2l7-1.7Z" fill="#242925"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@david.lipovsky" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3L10 15Z"/></svg>
+      </a>
+    </nav>
+  </section>
+
+  <section class="links">
+    <a class="link" href="https://distrokid.com/hyperfollow/dvidlipovsk/divine-symphony-river-live-session" target="_blank" rel="noopener">
+      🎧🌿Divine Symphony (River Live Session) – listen now
+      <span class="dots">⋮</span>
+    </a>
+    <a class="link" href="https://open.spotify.com/artist/2emGDlsWfV0FHVUNV3Eh03" target="_blank" rel="noopener">
+      <img src="https://ugc.production.linktr.ee/18c2a116-6e13-4a02-8b51-ea6603ac5350_ab6761610000e5ebb3bac5c9b25d743bb21f2619.jpeg?io=true&size=thumbnail-stack_v1_0" alt="">
+      <span>🎵 Spotify<small>Spotify · Dávid Lipovský</small></span>
+      <span class="dots">⋮</span>
+    </a>
+    <a class="link" href="https://music.apple.com/sk/artist/d%C3%A1vid-lipovsk%C3%BD/1548097489" target="_blank" rel="noopener">
+      <img src="https://ugc.production.linktr.ee/54426d7a-a2a9-4918-9067-2c0c1d661888_1000x1000bb.png?io=true&size=thumbnail-stack_v1_0" alt="">
+      <span>🍎 Apple Music<small>Apple Music · Dávid Lipovský</small></span>
+      <span class="dots">⋮</span>
+    </a>
+    <a class="link" href="https://www.youtube.com/@david.lipovsky" target="_blank" rel="noopener">
+      <img src="https://ugc.production.linktr.ee/d5166a5d-c1f1-4627-9dc3-ad17a7c38621_43aJiPuPx6QY9graWz2TrWEa596VtVzuDBQDSqgh5z11OK5lWr3-G94ACfKMZ6hmhiUpyxYqvQ-s900-c-k-c0x00ffffff-no-r.jpeg?io=true&size=thumbnail-stack_v1_0" alt="">
+      ▶️ YouTube
+      <span class="dots">⋮</span>
+    </a>
+    <a class="link" href="https://www.instagram.com/_kingdomhunter_" target="_blank" rel="noopener">
+      <img src="https://ugc.production.linktr.ee/f9a18315-0215-4f29-b937-9ea2ac3594ee_315374918-538395061025386-1326129300404698132-n.jpeg?io=true&size=thumbnail-stack_v1_0" alt="">
+      📸 Instagram
+      <span class="dots">⋮</span>
+    </a>
+    <a class="link" href="https://davidlipovsky.com" target="_blank" rel="noopener">
+      <img src="https://ugc.production.linktr.ee/f070e487-208a-4eaa-ab1b-092f7cdd3284_AeVVEihnQWk9Wz47OCzgKxL968.jpeg?io=true&size=thumbnail-stack_v1_0" alt="">
+      🌐 Website
+      <span class="dots">⋮</span>
+    </a>
+  </section>
+
+  <footer>© 2026 Dávid Lipovský</footer>
+</main>
+
+<div class="toast" id="toast">Odkaz skopírovaný</div>
+
+<script>
+  async function share(){
+    const url = location.href;
+    if (navigator.share) { try { await navigator.share({title:document.title, url}); } catch(e){} return; }
+    try { await navigator.clipboard.writeText(url); } catch(e){}
+    const t = document.getElementById('toast');
+    t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+</script>
+</body>
+</html>
